@@ -25,9 +25,9 @@ private:
     std::unique_ptr<Node> root;
     size_t count = 0;
 
-    void insert(Node*& node, const T& value);
+    void insert(std::unique_ptr<Node>& node, const T& value);
     bool find(const Node* node, const T& value) const;
-    T removeMin(Node*& node);
+    T removeMin(std::unique_ptr<Node>& node);
 };
 
 template <typename T>
@@ -68,7 +68,7 @@ size_t BinaryTree<T>::size() const {
 }
 
 template <typename T>
-void BinaryTree<T>::insert(Node*& node, const T& value) {
+void BinaryTree<T>::insert(std::unique_ptr<Node>& node, const T& value) {
     if (!node) {
         node = std::make_unique<Node>(value);
         return;
@@ -86,7 +86,7 @@ bool BinaryTree<T>::find(const Node* node, const T& value) const {
 }
 
 template <typename T>
-T BinaryTree<T>::removeMin(Node*& node) {
+T BinaryTree<T>::removeMin(std::unique_ptr<Node>& node) {
     if (!node->left) {
         T value = node->data;
         node = std::move(node->right);
