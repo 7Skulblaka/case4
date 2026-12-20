@@ -1,12 +1,7 @@
 Что нужно сделать, чтобы запустить юнит-тесты
 
 1. Нужно скачать CMake
-2. В git-bash выполняет поочередно:
-rm -rf build
-mkdir build && cd build
-cmake ..
-cmake --build .
-ctest --output-on-failure
+2. В git-bash выполняет поочередно: rm -rf build -> mkdir build && cd build -> cmake .. -> cmake --build . -> ctest --output-on-failure
 
 Что делает каждая команда:
 Удаляем старую папку build (если есть)
